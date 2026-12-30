@@ -1,0 +1,68 @@
+AirlineTravelLoanSystem: Project Documentation
+
+Name: ABDUL KARIM SUMAILA
+
+Index Number: UEB3250924
+
+ Level 300_ITC
+
+1. Introduction
+
+This VB.NET Windows Forms application integrates airline ticket billing and travel loan management behind a single login. It replaces manual calculations, which caused billing errors and inconsistent loan assessments.
+
+2. Requirements to run
+
+Windows, Visual Studio 2019 or 2022 with the .NET desktop development workload, and the .NET Framework 4.8 targeting pack.
+
+Open AirlineTravelLoanSystem.sln and press F5. Log in with username airlineadmin and password travel300.
+
+3. System design
+
+Navigation: Login → Dashboard → Billing or Loan module → Back to Dashboard. Logout returns to Login.
+
+| File | Purpose |
+| Program.vb | Entry point; starts the Login Form |
+| Layout.vb | Keeps each screen centred when the window is resized |
+| Forms/LoginForm.vb | Authentication with a masked password |
+| Forms/DashboardForm.vb | Navigation and Logout |
+| Forms/AirlineBillingForm.vb | Ticket bill calculation |
+| Forms/TravelLoanForm.vb | Eligibility and repayment |
+
+Each form builds its controls in code, so the Visual Studio visual designer does not show the layout. Every screen appears as a white card centred on a soft blue background, and stays centred when resized. Scroll bars appear if the window is too small. The dashboard buttons are blue (Billing), teal (Loan) and soft red (Logout).
+
+4. Business rules
+
+Billing. Fares per passenger are Economy 500, Business 900 and First 1,500. Services per passenger are Extra Baggage 100, In-flight Meal 80 and Priority Boarding 120.
+
+- Ticket Charges = Ticket Price × Passengers
+- Service Charges = Sum of selected services × Passengers
+- Subtotal = Ticket Charges + Service Charges
+- VAT = 15% of Subtotal
+- Final Bill = Subtotal + VAT
+
+A Final Bill above 10,000 shows “Premium Airline Booking Category”.
+
+Loan. An applicant is eligible with a monthly income of at least 3,500 and at least 2 years employed. Otherwise the system shows “Loan Application Rejected” and the Loan Repayment button stays disabled.
+
+Monthly repayment: M = P r (1+r)^n / ((1+r)^n − 1), where P is the loan amount, r = 0.14 / 12 and n = 24. Total Repayment = M × 24.
+
+5. Validation
+
+The billing module requires a passenger name and accepts 1 to 1,000 passengers. The loan module checks eligibility as you type. Income and loan amount must be numbers, and years employed a whole number. The repayment button is enabled only for an eligible applicant with a name and a loan amount above zero.
+
+6. Test cases
+
+Run these and record the result of each.
+
+| Test | Input | Expected result | Pass? |
+| Wrong login | admin / 123 | Invalid Login Credentials | Pass |
+| Correct login | airlineadmin / travel300 | Dashboard opens | Pass |
+| Standard bill | Business, 6 passengers, all services | Final Bill 8,280.00 | Pass |
+| Premium bill | First, 6 passengers, all services | Final Bill 12,420.00 and premium message | Pass |
+| Rejected loan | Income 3,000, years 5, amount 10,000 | Loan Application Rejected; button disabled | Pass |
+| Eligible loan | Income 3,500, years 2, amount 10,000 | Monthly 480.13, total 11,523.09 | Pass |
+| Logout | Click Logout | Login Form returns | Pass |
+
+7. Limitations
+
+Credentials are hardcoded, as the specification requires, and no records are saved to a database.

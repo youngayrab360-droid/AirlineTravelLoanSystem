@@ -1,0 +1,14 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+Project("{F184B08F-C81C-45F6-A57F-5ABD9991F28F}") = "AirlineTravelLoanSystem", "AirlineTravelLoanSystem\AirlineTravelLoanSystem.vbproj", "{8A1C2E44-5B7D-4F19-9C3A-2D6E8F0B1A57}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8A1C2E44-5B7D-4F19-9C3A-2D6E8F0B1A57}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8A1C2E44-5B7D-4F19-9C3A-2D6E8F0B1A57}.Debug|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+EndGlobal
